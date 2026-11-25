@@ -1,0 +1,84 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line_bonus.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: majnaou <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/25 16:43:57 by majnaou           #+#    #+#             */
+/*   Updated: 2026/11/25 18:46:48 by majnaou          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "get_next_line_bonus.h" 
+
+t_list *find_node(t_list **stash, int fd)
+{
+	t_list	*new;
+	t_list *corrent;
+
+	corrent = *stash;
+	while(corrent) 
+	{
+		if (corrent->fd == fd)
+			return (corrent);
+		corrent = corrent->next;
+	}
+	new = malloc(sizeof(t_list));
+	if (NULL == new)
+		return (NULL);
+	new->content = NULL;
+	new->next = NULL;
+	new->fd = fd;
+	new->next = *stash;
+	*stash = new;
+	return(new);
+}
+
+int	has_newline(char *stash)
+{
+	int	i;
+
+	if (NULL == stash)
+		return (0);
+	i = 0;
+	while (stash[i])
+	{
+		if (stash[i] == '\n')
+			return (1);
+		i++;
+	}
+	return (0);
+}
+
+char *get_next_line(int fd)
+{
+	static t_list	*stash;
+	t_list	*node;
+	char	*buffer;
+	char	*line;
+	int		bytes_read;
+
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
+	node = find_node(&stash, fd);
+	if (NULL == node)
+		return (NULL);
+	buffer = malloc(((size_t)BUFFER_SIZE) + 1);
+	if (NULL == buffer)
+		return (NULL);
+	while (!(has_newline(node->content)))
+	{
+		bytes_read = read(fd, buffer, BUFFER_SIZE);
+		if (bytes_read == -1)
+			return(free(buffer), NULL);
+		if (!bytes_read)
+			break ;
+		node->content = ft_strjoin(node->content, buffer);
+		if (NULL == node->content)
+			return (free(buffer), NULL);
+	}
+	line = extract_line(node->content);
+	node->content = extract_reminder(node->content);
+	return (free(buffer), line);
+}
