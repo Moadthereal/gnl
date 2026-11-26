@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: majnaou <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/25 18:09:25 by majnaou           #+#    #+#             */
-/*   Updated: 2026/11/25 18:41:12 by majnaou          ###   ########.fr       */
+/*   Created: 2026/11/22 08:00:43 by majnaou           #+#    #+#             */
+/*   Updated: 2026/11/24 16:03:48 by majnaou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,7 +114,7 @@ char	*ft_strjoin(char *s1, char *s2)
 		return (NULL);
 	join = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (NULL == join)
-		return (free(s1), NULL);
+		return (NULL);
 	i = 0;
 	j = 0;
 	while (s1[i])
