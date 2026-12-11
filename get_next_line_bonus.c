@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line_bonus.h" 
+#include "get_next_line_bonus.h"
 
 t_list *find_node(t_list **stash, int fd)
 {
@@ -18,7 +18,7 @@ t_list *find_node(t_list **stash, int fd)
 	t_list *corrent;
 
 	corrent = *stash;
-	while(corrent) 
+	while(corrent)
 	{
 		if (corrent->fd == fd)
 			return (corrent);
@@ -61,13 +61,35 @@ char	*free_node(t_list **stash)
 	return (NULL);
 }
 
+char	*read_line(int fd, char *buffer, t_list *stash)
+{
+	int	bytes_read;
+	t_list *node;
+	node = stash;
+
+	while (1)
+	{
+		bytes_read = read(fd, buffer, BUFFER_SIZE);
+		if(bytes_read == -1)
+			return(free_node(&node));
+		else if (bytes_read == 0)
+			break ;
+		buffer[bytes_read] = '\0';
+		node->content = ft_strjoin(node->content, buffer);
+		if (node->content == NULL)
+			return(free_node(&node));
+		if (has_newline(node->content))
+			break ;
+	}
+	return ("");
+}
+
 char *get_next_line(int fd)
 {
 	static t_list	*stash;
 	t_list	*node;
 	char	*buffer;
 	char	*line;
-	int		bytes_read;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
@@ -76,20 +98,14 @@ char *get_next_line(int fd)
 		return (NULL);
 	buffer = malloc(((size_t)BUFFER_SIZE) + 1);
 	if (NULL == buffer)
-		return (free_node(&stash));
-	while (!(has_newline(node->content)))
+		return (free_node(&node));
+	if (read_line(fd, buffer, node) == NULL)
 	{
-		bytes_read = read(fd, buffer, BUFFER_SIZE);
-		if (bytes_read == -1)
-			return(free(buffer), NULL);
-		if (!bytes_read)
-			break ;
-		buffer[bytes_read] = '\0';
-		node->content = ft_strjoin(node->content, buffer);
-		if (NULL == node->content)
-			return (free(buffer), NULL);
+		free(buffer);
+		return (NULL);
 	}
 	line = extract_line(node->content);
 	node->content = extract_reminder(node->content);
-	return (free(buffer), line);
+	free(buffer);
+	return (line);
 }
