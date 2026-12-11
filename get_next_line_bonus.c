@@ -12,13 +12,13 @@
 
 #include "get_next_line_bonus.h"
 
-t_list *find_node(t_list **stash, int fd)
+t_list	*find_node(t_list **stash, int fd)
 {
 	t_list	*new;
-	t_list *corrent;
+	t_list	*corrent;
 
 	corrent = *stash;
-	while(corrent)
+	while (corrent)
 	{
 		if (corrent->fd == fd)
 			return (corrent);
@@ -32,7 +32,7 @@ t_list *find_node(t_list **stash, int fd)
 	new->fd = fd;
 	new->next = *stash;
 	*stash = new;
-	return(new);
+	return (new);
 }
 
 int	has_newline(char *stash)
@@ -50,12 +50,13 @@ int	has_newline(char *stash)
 	}
 	return (0);
 }
-char	*free_node(t_list **stash)
-{
-	t_list *node;
 
-	node = *stash;
-	*stash = node->next;
+char	*free_node(t_list **stash, t_list *node)
+{
+	while (*stash && *stash != node)
+		stash = &(*stash)->next;
+	if (*stash)
+		*stash = node->next;
 	free(node->content);
 	free(node);
 	return (NULL);
@@ -64,32 +65,30 @@ char	*free_node(t_list **stash)
 char	*read_line(int fd, char *buffer, t_list *stash)
 {
 	int	bytes_read;
-	t_list *node;
-	node = stash;
 
 	while (1)
 	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
-		if(bytes_read == -1)
-			return(free_node(&node));
+		if (bytes_read == -1)
+			return (NULL);
 		else if (bytes_read == 0)
 			break ;
 		buffer[bytes_read] = '\0';
-		node->content = ft_strjoin(node->content, buffer);
-		if (node->content == NULL)
-			return(free_node(&node));
-		if (has_newline(node->content))
+		stash->content = ft_strjoin(stash->content, buffer);
+		if (stash->content == NULL)
+			return (NULL);
+		if (has_newline(stash->content))
 			break ;
 	}
 	return ("");
 }
 
-char *get_next_line(int fd)
+char	*get_next_line(int fd)
 {
 	static t_list	*stash;
-	t_list	*node;
-	char	*buffer;
-	char	*line;
+	t_list			*node;
+	char			*buffer;
+	char			*line;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
@@ -98,14 +97,16 @@ char *get_next_line(int fd)
 		return (NULL);
 	buffer = malloc(((size_t)BUFFER_SIZE) + 1);
 	if (NULL == buffer)
-		return (free_node(&node));
+		return (free_node(&stash, node));
 	if (read_line(fd, buffer, node) == NULL)
 	{
 		free(buffer);
-		return (NULL);
+		return (free_node(&stash, node));
 	}
 	line = extract_line(node->content);
 	node->content = extract_reminder(node->content);
+	if (!node->content)
+		free_node(&stash, node);
 	free(buffer);
 	return (line);
 }

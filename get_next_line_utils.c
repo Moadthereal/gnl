@@ -65,7 +65,7 @@ char	*extract_reminder(char *stash)
 	while (stash[i])
 		reminder[j++] = stash[i++];
 	reminder[j] = '\0';
-	return (free (stash), reminder);
+	return (free(stash), reminder);
 }
 
 char	*ft_strdup(char *str)
@@ -114,7 +114,7 @@ char	*ft_strjoin(char *s1, char *s2)
 		return (NULL);
 	join = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (NULL == join)
-		return (NULL);
+		return (free(s1), NULL);
 	i = 0;
 	j = 0;
 	while (s1[i])

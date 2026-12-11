@@ -38,20 +38,20 @@ int	has_newline(char *stash)
 
 char	*read_line(int fd, char *buffer, char **stash)
 {
-	int bytes_read;
+	int	bytes_read;
 
 	while (1)
 	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_read == -1)
-			return(free_all(&(*stash), NULL));
+			return (free_all(&(*stash), NULL));
 		else if (bytes_read == 0)
 			break ;
 		buffer[bytes_read] = '\0';
 		*stash = ft_strjoin(*stash, buffer);
 		if (*stash == NULL)
-			return(free_all(&(*stash), NULL));
-		if(has_newline(*stash))
+			return (free_all(&(*stash), NULL));
+		if (has_newline(*stash))
 			break ;
 	}
 	return ("");
@@ -69,7 +69,10 @@ char	*get_next_line(int fd)
 	if (NULL == buffer)
 		return (NULL);
 	if (read_line(fd, buffer, &stash) == NULL)
-		return (free(buffer), NULL);
+	{
+		free(buffer);
+		return (NULL);
+	}
 	line = extract_line(stash);
 	stash = extract_reminder(stash);
 	free(buffer);
