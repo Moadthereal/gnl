@@ -36,32 +36,25 @@ int	has_newline(char *stash)
 	return (0);
 }
 
-int	ft_tcheck_fd(int fd)
+char	*read_line(int fd, char *buffer, char **stash)
 {
-	char	*buffer;
-	int		read_bytes;
+	int bytes_read;
 
-	buffer = malloc(((size_t)BUFFER_SIZE) + 1);
-	if (NULL == buffer)
-		return (1);
-	read_bytes = read(fd, buffer, 0);
-	if (read_bytes == -1)
+	while (1)
 	{
-		free(buffer);
-		return (1);
+		bytes_read = read(fd, buffer, BUFFER_SIZE);
+		if (bytes_read == -1)
+			return(free_all(&(*stash), NULL));
+		else if (bytes_read == 0)
+			break ;
+		buffer[bytes_read] = '\0';
+		*stash = ft_strjoin(*stash, buffer);
+		if (*stash == NULL)
+			return(free_all(&(*stash), NULL));
+		if(has_newline(*stash))
+			break ;
 	}
-	else
-	{
-		free(buffer);
-		return (0);
-	}
-}
-
-char	*free_stash(char **stash)
-{
-	free(*stash);
-	*stash = NULL;
-	return (NULL);
+	return ("");
 }
 
 char	*get_next_line(int fd)
@@ -69,26 +62,16 @@ char	*get_next_line(int fd)
 	static char	*stash;
 	char		*buffer;
 	char		*line;
-	int			bytes_read;
 
-	if (fd < 0 || BUFFER_SIZE <= 0 || ft_tcheck_fd(fd))
-		return (free_stash(&stash));
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
 	buffer = malloc((size_t)(BUFFER_SIZE) + 1);
 	if (NULL == buffer)
 		return (NULL);
-	while (!(has_newline(stash)))
-	{
-		bytes_read = read(fd, buffer, BUFFER_SIZE);
-		if (bytes_read == -1)
-			return (free_all(&stash, buffer));
-		else if (bytes_read == 0)
-			break ;
-		buffer[bytes_read] = '\0';
-		stash = ft_strjoin(stash, buffer);
-		if (NULL == stash)
-			return (free(buffer), NULL);
-	}
+	if (read_line(fd, buffer, &stash) == NULL)
+		return (free(buffer), NULL);
 	line = extract_line(stash);
 	stash = extract_reminder(stash);
-	return (free(buffer), line);
+	free(buffer);
+	return (line);
 }
