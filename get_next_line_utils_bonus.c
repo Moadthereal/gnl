@@ -22,7 +22,7 @@ char	*extract_line(char *stash)
 	if (NULL == stash)
 		return (NULL);
 	i = 0;
-	while (stash[i] && stash[i] != '\n' )
+	while (stash[i] && stash[i] != '\n')
 		i++;
 	if (stash[i] == '\n')
 		newline = 2;
@@ -53,39 +53,20 @@ char	*extract_reminder(char *stash)
 	while (stash[i] && stash[i] != '\n')
 		i++;
 	if (stash[i] == '\0' || stash[i + 1] == '\0' )
-		return (free(stash), NULL);
+		return (free_str(stash));
 	i++;
 	j = 0;
 	while (stash[i + j])
 		j++;
 	reminder = malloc(j + 1);
 	if (NULL == reminder)
-		return (free(stash), NULL);
+		return (free_str(stash));
 	j = 0;
 	while (stash[i])
 		reminder[j++] = stash[i++];
 	reminder[j] = '\0';
-	return (free (stash), reminder);
-}
-
-char	*ft_strdup(char *str)
-{
-	int		i;
-	char	*dup;
-
-	if (NULL == str)
-		return (NULL);
-	i = 0;
-	while (str[i])
-		i++;
-	dup = malloc(i + 1);
-	if (NULL == dup)
-		return (NULL);
-	i = 0;
-	while (*str)
-		dup[i++] = *str++;
-	dup[i] = '\0';
-	return (dup);
+	free(stash);
+	return (reminder);
 }
 
 int	ft_strlen(char *str)
@@ -100,24 +81,24 @@ int	ft_strlen(char *str)
 	return (i);
 }
 
+char	*free_str(char *str)
+{
+	free(str);
+	return (NULL);
+}
+
 char	*ft_strjoin(char *s1, char *s2)
 {
 	char	*join;
 	int		i;
 	int		j;
 
-	if (!s1 && s2)
-		return (ft_strdup(s2));
-	else if (!s2)
-		return (NULL);
-	else if (!s1 && !s2)
-		return (NULL);
 	join = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (NULL == join)
-		return (free(s1), NULL);
+		return (free_str(s1));
 	i = 0;
 	j = 0;
-	while (s1[i])
+	while (s1 && s1[i])
 		join[j++] = s1[i++];
 	i = 0;
 	while (s2[i])

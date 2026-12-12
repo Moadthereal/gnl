@@ -74,6 +74,8 @@ char	*get_next_line(int fd)
 		return (NULL);
 	}
 	line = extract_line(stash);
+	if (line == NULL)
+		return (free_all(&stash, buffer));
 	stash = extract_reminder(stash);
 	free(buffer);
 	return (line);

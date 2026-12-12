@@ -28,7 +28,6 @@ t_list	*find_node(t_list **stash, int fd)
 	if (NULL == new)
 		return (NULL);
 	new->content = NULL;
-	new->next = NULL;
 	new->fd = fd;
 	new->next = *stash;
 	*stash = new;
@@ -51,8 +50,9 @@ int	has_newline(char *stash)
 	return (0);
 }
 
-char	*free_node(t_list **stash, t_list *node)
+char	*free_node(t_list **stash, t_list *node, char *buffer)
 {
+	free(buffer);
 	while (*stash && *stash != node)
 		stash = &(*stash)->next;
 	if (*stash)
@@ -97,16 +97,15 @@ char	*get_next_line(int fd)
 		return (NULL);
 	buffer = malloc(((size_t)BUFFER_SIZE) + 1);
 	if (NULL == buffer)
-		return (free_node(&stash, node));
+		return (free_node(&stash, node, NULL));
 	if (read_line(fd, buffer, node) == NULL)
-	{
-		free(buffer);
-		return (free_node(&stash, node));
-	}
+		return (free_node(&stash, node, buffer));
 	line = extract_line(node->content);
+	if (!line)
+		return (free_node(&stash, node, buffer));
 	node->content = extract_reminder(node->content);
 	if (!node->content)
-		free_node(&stash, node);
+		free_node(&stash, node, NULL);
 	free(buffer);
 	return (line);
 }

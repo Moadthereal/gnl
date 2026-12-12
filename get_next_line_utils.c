@@ -22,7 +22,7 @@ char	*extract_line(char *stash)
 	if (NULL == stash)
 		return (NULL);
 	i = 0;
-	while (stash[i] && stash[i] != '\n' )
+	while (stash[i] && stash[i] != '\n')
 		i++;
 	if (stash[i] == '\n')
 		newline = 2;
@@ -53,19 +53,20 @@ char	*extract_reminder(char *stash)
 	while (stash[i] && stash[i] != '\n')
 		i++;
 	if (stash[i] == '\0' || stash[i + 1] == '\0' )
-		return (free(stash), NULL);
+		return (free_all(&stash, NULL));
 	i++;
 	j = 0;
 	while (stash[i + j])
 		j++;
 	reminder = malloc(j + 1);
 	if (NULL == reminder)
-		return (free(stash), NULL);
+		return (free_all(&stash, NULL));
 	j = 0;
 	while (stash[i])
 		reminder[j++] = stash[i++];
 	reminder[j] = '\0';
-	return (free(stash), reminder);
+	free(stash);
+	return (reminder);
 }
 
 char	*ft_strdup(char *str)
@@ -114,7 +115,7 @@ char	*ft_strjoin(char *s1, char *s2)
 		return (NULL);
 	join = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (NULL == join)
-		return (free(s1), NULL);
+		return (free_all(&s1, NULL));
 	i = 0;
 	j = 0;
 	while (s1[i])
