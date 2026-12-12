@@ -101,7 +101,7 @@ char	*ft_strjoin(char *s1, char *s2)
 	while (s1 && s1[i])
 		join[j++] = s1[i++];
 	i = 0;
-	while (s2[i])
+	while (s2 && s2[i])
 		join[j++] = s2[i++];
 	free(s1);
 	join[j] = '\0';
