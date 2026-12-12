@@ -69,10 +69,7 @@ char	*get_next_line(int fd)
 	if (NULL == buffer)
 		return (NULL);
 	if (read_line(fd, buffer, &stash) == NULL)
-	{
-		free(buffer);
-		return (NULL);
-	}
+		return (free_str(buffer));
 	line = extract_line(stash);
 	if (line == NULL)
 		return (free_all(&stash, buffer));

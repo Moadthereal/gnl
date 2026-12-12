@@ -26,6 +26,6 @@ int		ft_strlen(char *str);
 char	*get_next_line(int fd);
 char	*extract_line(char *stash);
 char	*ft_strjoin(char *s1, char *s2);
-char	*ft_strdup(char *str);
+char	*free_str(char *str);
 char	*free_all(char **stash, char *buffer);
 #endif
