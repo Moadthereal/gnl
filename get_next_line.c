@@ -22,7 +22,7 @@ char	*free_all(char **stash, char *buffer)
 
 int	has_newline(char *stash)
 {
-	int	i;
+	size_t	i;
 
 	if (NULL == stash)
 		return (0);
@@ -38,7 +38,7 @@ int	has_newline(char *stash)
 
 char	*read_line(int fd, char *buffer, char **stash)
 {
-	int	bytes_read;
+	ssize_t	bytes_read;
 
 	while (1)
 	{

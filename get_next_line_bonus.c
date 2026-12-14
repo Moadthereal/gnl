@@ -36,7 +36,7 @@ t_list	*find_node(t_list **stash, int fd)
 
 int	has_newline(char *stash)
 {
-	int	i;
+	size_t	i;
 
 	if (NULL == stash)
 		return (0);
@@ -64,7 +64,7 @@ char	*free_node(t_list **stash, t_list *node, char *buffer)
 
 char	*read_line(int fd, char *buffer, t_list *stash)
 {
-	int	bytes_read;
+	ssize_t	bytes_read;
 
 	while (1)
 	{

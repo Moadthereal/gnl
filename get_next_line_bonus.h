@@ -29,7 +29,7 @@ typedef struct s_list
 
 t_list	*find_node(t_list **stash, int fd);
 int		has_newline(char *stash);
-int		ft_strlen(char *str);
+size_t		ft_strlen(char *str);
 char	*get_next_line(int fd);
 char	*extract_line(char *stash);
 char	*extract_reminder(char *stash);

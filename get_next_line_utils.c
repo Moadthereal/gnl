@@ -15,9 +15,9 @@
 char	*extract_line(char *stash)
 {
 	char	*line;
-	int		i;
-	int		newline;
-	int		k;
+	size_t		i;
+	size_t		newline;
+	size_t		k;
 
 	if (NULL == stash)
 		return (NULL);
@@ -28,7 +28,7 @@ char	*extract_line(char *stash)
 		newline = 2;
 	else
 		newline = 1;
-	line = malloc(i + newline);
+	line = malloc((size_t)i + newline);
 	if (NULL == line)
 		return (NULL);
 	i = 0;
@@ -43,8 +43,8 @@ char	*extract_line(char *stash)
 
 char	*extract_reminder(char *stash)
 {
-	int		i;
-	int		j;
+	size_t		i;
+	size_t		j;
 	char	*reminder;
 
 	if (NULL == stash)
@@ -58,7 +58,7 @@ char	*extract_reminder(char *stash)
 	j = 0;
 	while (stash[i + j])
 		j++;
-	reminder = malloc(j + 1);
+	reminder = malloc((size_t)j + 1);
 	if (NULL == reminder)
 		return (free_str(stash));
 	j = 0;
@@ -69,9 +69,9 @@ char	*extract_reminder(char *stash)
 	return (reminder);
 }
 
-int	ft_strlen(char *str)
+size_t	ft_strlen(char *str)
 {
-	int	i;
+	size_t	i;
 
 	if (NULL == str)
 		return (0);
@@ -90,8 +90,8 @@ char	*free_str(char *str)
 char	*ft_strjoin(char *s1, char *s2)
 {
 	char	*join;
-	int		i;
-	int		j;
+	size_t		i;
+	size_t		j;
 
 	join = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (NULL == join)

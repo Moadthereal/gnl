@@ -14,15 +14,14 @@
 # define GET_NEXT_LINE_H
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 42
+#  define BUFFER_SIZE 40000
 # endif
 
 # include <stdlib.h>
 # include <unistd.h>
 
 int		has_newline(char *stash);
-char	*get_next_line(int fd);
-int		ft_strlen(char *str);
+size_t		ft_strlen(char *str);
 char	*get_next_line(int fd);
 char	*extract_line(char *stash);
 char	*extract_reminder(char *stash);
